@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield Kyrgyzstan - Кибергигиена Симулятору</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --danger-color: #e74c3c;
+            --success-color: #2ecc71;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .scenario-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .scenario-card h2 {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 5px;
+        }
+
+        /* Имитация интерфейса телефона/браузера */
+        .mock-phone {
+            background: #e0e0e0;
+            border: 12px solid #333;
+            border-radius: 24px;
+            padding: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .mock-browser-bar {
+            background: white;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .sms-box {
+            background: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .sms-text {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .fake-link {
+            color: #0066cc;
+            text-decoration: underline;
+            cursor: pointer;
+            word-break: break-all;
+        }
+
+        /* Форма кирүү баракчасы */
+        .login-form {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            background: var(--accent-color);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Анализ жана Эскертүү терезеси */
+        .alert-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .alert-danger {
+            background: #fde8e8;
+            border: 1px solid var(--danger-color);
+            color: #9b1c1c;
+        }
+
+        .alert-heading {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>CyberShield Kyrgyzstan</h1>
+    <p>Региондор үчүн интерактивдүү киберсабаттуулук симулятору</p>
+</header>
+
+<div class="container">
+
+    <div class="scenario-card">
+        <h2>Сценарий 1: "Кыргыз Почтасы" атынан келген СМС</h2>
+        <p style="margin-bottom: 15px; font-size: 14px; color: #666;">
+            Төмөндө уюлдук телефонго келген билдирүү көрсөтүлгөн. Шектүү жерди аныктоо үчүн шилтемени басып көрүңүз:
+        </p>
+        
+        <div class="mock-phone">
+            <div class="sms-box">
+                <p class="sms-text"><strong>KyrgyzPost:</strong> Сиздин дарегиңиз ката болгондуктан посылка токтотулду. Сураныч, 15 сом төлөп, даректи өзгөртүңүз:</p>
+                <span class="fake-link" id="smsLink">https://kyrgyzpost-tracking.xyz/pay</span>
+            </div>
+        </div>
+
+        <div id="smsAlert" class="alert-box alert-danger">
+            <div class="alert-heading">⚠️ СЕРГЕК БОЛУҢУЗ! Бул алдамчылык (Фишинг)</div>
+            <p><strong>Эмне үчүн?</strong> Расмий мамлекеттик ишкананын сайты дайыма <strong>.kg</strong> домендик зонасында жайгашат (мисалы, <em>kyrgyzpochtasy.kg</em>). Алдамчылар элди алдоо үчүн кооптуу <strong>.xyz</strong> сыяктуу арзан домендерди колдонушат.</p>
+        </div>
+    </div>
+
+    <div class="scenario-card">
+        <h2>Сценарий 2: Социалдык тармактагы жасалма Банк акциясы</h2>
+        <p style="margin-bottom: 15px; font-size: 14px; color: #666;">
+            Инстаграмдан "МБанктан 5000 сом бонус" деген жарнаманы көрүп шилтемени бастыңыз жана ушул баракча ачылды. Маалыматты киргизүүдөн мурун дарек тилкесин текшериңиз:
+        </p>
+
+        <div class="mock-phone">
+            <div class="mock-browser-bar">🔒 https://mbank-bonus-kg.com/login</div>
+            <div class="login-form">
+                <div style="text-align:center; margin-bottom:10px; font-weight:bold; color:#10b981;">MBANK БОНУС ПОРТАЛЫ</div>
+                <div class="form-group">
+                    <input type="text" id="phoneInput" placeholder="Телефон номериңиз" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="passInput" placeholder="Интернет-банкинг сырсөзү" autocomplete="off">
+                </div>
+                <button type="button" class="btn" id="loginBtn">Бонусту алуу</button>
+            </div>
+        </div>
+
+        <div id="bankAlert" class="alert-box alert-danger">
+            <div class="alert-heading">❌ КАРТАҢЫЗДЫ ТОНОТУП АЛБАҢЫЗ!</div>
+            <p><strong>Эмне үчүн?</strong> Дарек тилкесинде <strong>mbank-bonus-kg.com</strong> деп турат. Банктын расмий сайты бир гана <strong>mbank.kg</strong>. Эгер сиз бул жерге логин менен паролду жазсаңыз, алар түз эле алдамчылардын колуна түшөт!</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Сценарий 1 логикасы
+    const smsLink = document.getElementById('smsLink');
+    const smsAlert = document.getElementById('smsAlert');
+
+    smsLink.addEventListener('click', function() {
+        smsAlert.style.display = 'block';
+        smsLink.style.color = var(--danger-color);
+    });
+
+    // Сценарий 2 логикасы
+    const loginBtn = document.getElementById('loginBtn');
+    const bankAlert = document.getElementById('bankAlert');
+    const phoneInput = document.getElementById('phoneInput');
+    const passInput = document.getElementById('passInput');
+
+    loginBtn.addEventListener('click', function() {
+        if(phoneInput.value.trim() === "" || passInput.value.trim() === "") {
+            alert("Адегенде талааларды толтуруп, симуляцияны текшериңиз!");
+            return;
+        }
+        bankAlert.style.display = 'block';
+    });
+</script>
+
+</body>
+</html>
